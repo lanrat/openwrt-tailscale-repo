@@ -29,10 +29,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: 'stable'
           # tailscale is cloned at build time, so there is no go.sum at the repo
@@ -40,7 +40,7 @@ jobs:
           cache: false
 
       - name: Cache Go modules and build cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cache/go-build
@@ -88,7 +88,7 @@ jobs:
 
       - name: Upload Pages artifact
         if: ${{ (github.ref == 'refs/heads/main') && (steps.check_files.outputs.files_exists == 'true') }}
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./gh_pages
 
