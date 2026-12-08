@@ -60,9 +60,12 @@ jobs:
 
       - name: Check new package existence
         id: check_files
-        uses: andstor/file-existence-action@v3
-        with:
-          files: "packages/19.07/Packages"
+        run: |
+          if [ -f packages/19.07/Packages ]; then
+            echo "files_exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "files_exists=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Sign Packages index
         if: ${{ steps.check_files.outputs.files_exists == 'true' && env.SIGNING_KEY != '' }}
